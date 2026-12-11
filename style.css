@@ -1,0 +1,1033 @@
+/* ==========================================
+   1. BASIC SETTINGS (إعدادات أساسية للموقع)
+   ========================================== */
+
+/* The star (*) selects ALL elements in the page */
+* {
+  margin: 0;                 /* remove default outside space */
+  padding: 0;                /* remove default inside space */
+  box-sizing: border-box;    /* padding and border are included in width */
+}
+
+/* Smooth scrolling when we click a menu link */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #fbf7f0;   /* cream background */
+  color: #2d2d2d;              /* dark text color */
+  line-height: 1.6;            /* space between text lines */
+}
+
+/* All headings use a fancy font */
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+a {
+  text-decoration: none;       /* remove underline from links */
+}
+
+button {
+  font-family: inherit;        /* button uses the same font as the page */
+  cursor: pointer;             /* hand icon on hover */
+}
+
+/* Leaves space at the top so the sticky header does not hide the title */
+section {
+  scroll-margin-top: 80px;
+}
+
+/* Keeps the content in the center of the page */
+.container {
+  max-width: 1150px;
+  margin: 0 auto;              /* auto left and right = center */
+  padding: 0 20px;
+}
+
+.section {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 34px;
+  color: #1f3a5f;
+  margin-bottom: 8px;
+}
+
+.section-title.light {
+  color: white;
+  margin-bottom: 35px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #6b7280;
+  margin-bottom: 35px;
+}
+
+/* ==========================================
+   2. TOP BAR
+   ========================================== */
+.top-bar {
+  background-color: #e8a33d;   /* gold */
+  color: #14243d;
+  text-align: center;
+  padding: 8px 15px;
+  font-size: 14px;
+}
+
+/* ==========================================
+   3. HEADER AND NAVIGATION
+   ========================================== */
+.header {
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);   /* soft shadow under the header */
+  position: sticky;            /* header stays at the top while scrolling */
+  top: 0;
+  z-index: 100;                /* header is above other elements */
+}
+
+/* Flexbox puts logo, menu and cart in one row */
+.header-inner {
+  display: flex;
+  justify-content: space-between;   /* space between the items */
+  align-items: center;              /* center items vertically */
+  flex-wrap: wrap;                  /* items go to a new line if needed */
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+.logo span {
+  color: #c98a22;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;                   /* space between menu links */
+}
+
+.nav a {
+  color: #2d2d2d;
+  font-weight: 500;
+  transition: color 0.3s;      /* color changes smoothly */
+}
+
+.nav a:hover {
+  color: #c98a22;
+}
+
+.cart-link {
+  background-color: #1f3a5f;
+  color: white;
+  padding: 9px 18px;
+  border-radius: 30px;         /* rounded corners */
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.cart-link:hover {
+  background-color: #c98a22;
+}
+
+/* The small number next to the Cart word */
+#cart-count {
+  background-color: #e8a33d;
+  color: #14243d;
+  border-radius: 50%;          /* makes a circle */
+  padding: 1px 8px;
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* The menu button is hidden on big screens */
+.menu-button {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #1f3a5f;
+}
+
+/* ==========================================
+   4. HERO SECTION
+   ========================================== */
+.hero {
+  background-color: #14243d;
+  /* A dark blue layer on top of a bookstore photo */
+  background-image:
+    linear-gradient(rgba(20, 36, 61, 0.88), rgba(31, 58, 95, 0.82)),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=60");
+  background-size: cover;      /* image covers the whole section */
+  background-position: center;
+  color: white;
+  text-align: center;
+  padding: 110px 0 90px 0;     /* top right bottom left */
+}
+
+.hero-small {
+  color: #e8a33d;
+  text-transform: uppercase;   /* CAPITAL LETTERS */
+  letter-spacing: 3px;         /* space between letters */
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: 56px;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #e8a33d;
+}
+
+.hero-text {
+  max-width: 600px;
+  margin: 0 auto 35px auto;
+  font-size: 18px;
+  color: #dbe4f0;
+}
+
+/* Search bar */
+.search-form {
+  display: flex;
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: white;
+  border-radius: 50px;
+  overflow: hidden;            /* hides anything outside the rounded corners */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.search-form input {
+  flex: 1;                     /* input takes all the free space */
+  border: none;
+  padding: 16px 24px;
+  font-size: 16px;
+  outline: none;               /* remove the border when clicking inside */
+  min-width: 0;
+}
+
+.search-form button {
+  background-color: #e8a33d;
+  border: none;
+  padding: 0 30px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #14243d;
+  transition: background-color 0.3s;
+}
+
+.search-form button:hover {
+  background-color: #c98a22;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 50px;
+}
+
+.hero-stats strong {
+  display: block;              /* number on one line, text under it */
+  font-size: 30px;
+  color: #e8a33d;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.hero-stats span {
+  font-size: 14px;
+  color: #dbe4f0;
+}
+
+/* ==========================================
+   5. CATEGORIES
+   ========================================== */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.category-btn {
+  background-color: white;
+  border: 2px solid white;
+  border-radius: 14px;
+  padding: 16px 22px;
+  min-width: 140px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1f3a5f;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.category-btn span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 4px;
+}
+
+.category-btn:hover {
+  transform: translateY(-5px);   /* moves the button up */
+  border-color: #e8a33d;
+}
+
+/* The selected category */
+.category-btn.active {
+  background-color: #1f3a5f;
+  color: white;
+}
+
+/* ==========================================
+   6. BOOK GRID AND BOOK CARDS
+   ========================================== */
+
+/* Grid divides the space into 4 equal columns */
+.book-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 25px;
+}
+
+.book-card {
+  position: relative;          /* needed to place the discount badge inside */
+  background-color: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* The book cover (the color is added by JavaScript) */
+.book-cover {
+  height: 210px;
+  padding: 20px;
+  border-left: 12px solid rgba(0, 0, 0, 0.3);   /* looks like a book spine */
+  display: flex;
+  flex-direction: column;      /* title above the author */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.book-cover h4 {
+  font-size: 21px;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.book-cover p {
+  font-size: 13px;
+}
+
+/* The red discount label on the top-left of the card */
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #e4572e;
+  color: white;
+  padding: 3px 11px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 2;
+}
+
+.book-info {
+  padding: 18px;
+}
+
+.book-category {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #c98a22;
+  font-weight: bold;
+}
+
+.book-info h3 {
+  font-size: 18px;
+  color: #1f3a5f;
+  margin: 4px 0 2px 0;
+}
+
+.book-author {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.stars {
+  color: #e8a33d;
+  font-size: 18px;
+  margin: 6px 0;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+.old-price {
+  color: #6b7280;
+  text-decoration: line-through;   /* line through the old price */
+  margin-left: 8px;
+  font-size: 15px;
+}
+
+.add-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+  background-color: #1f3a5f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: background-color 0.3s;
+}
+
+.add-button:hover {
+  background-color: #c98a22;
+}
+
+/* ==========================================
+   7. BOOKS SECTION EXTRAS
+   ========================================== */
+.books-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 25px 0;
+}
+
+.result-text {
+  color: #6b7280;
+}
+
+.clear-button {
+  background-color: white;
+  border: 2px solid #1f3a5f;
+  color: #1f3a5f;
+  padding: 7px 18px;
+  border-radius: 30px;
+  transition: all 0.3s;
+}
+
+.clear-button:hover {
+  background-color: #1f3a5f;
+  color: white;
+}
+
+/* Hidden at first. JavaScript shows it when no book is found */
+.no-results {
+  display: none;
+  text-align: center;
+  font-size: 18px;
+  color: #6b7280;
+  padding: 30px 0;
+}
+
+/* ==========================================
+   8. SPECIAL OFFERS
+   ========================================== */
+.offers {
+  background-color: #1f3a5f;
+  padding: 60px 0;
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 25px;
+}
+
+.offer-card {
+  background-color: rgba(255, 255, 255, 0.1);   /* transparent white */
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s;
+}
+
+.offer-card:hover {
+  transform: translateY(-6px);
+}
+
+.offer-icon {
+  font-size: 42px;
+}
+
+.offer-card h3 {
+  color: #e8a33d;
+  margin: 8px 0;
+  font-size: 24px;
+}
+
+/* ==========================================
+   9. SHOPPING CART
+   ========================================== */
+
+/* Left column (books) is twice as wide as the right column (summary) */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background-color: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+}
+
+.mini-cover {
+  width: 55px;
+  height: 75px;
+  border-radius: 4px;
+  border-left: 6px solid rgba(0, 0, 0, 0.3);
+}
+
+.cart-info {
+  flex: 1;
+  min-width: 140px;
+}
+
+.cart-info h4 {
+  color: #1f3a5f;
+  font-size: 17px;
+}
+
+.cart-info p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-box button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background-color: #fbf7f0;
+  color: #1f3a5f;
+  font-size: 18px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.quantity-box button:hover {
+  background-color: #e8a33d;
+}
+
+.line-total {
+  font-weight: bold;
+  color: #1f3a5f;
+  min-width: 70px;
+  text-align: right;
+}
+
+.remove-button {
+  background-color: #fde8e4;
+  color: #e4572e;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+
+.remove-button:hover {
+  background-color: #e4572e;
+  color: white;
+}
+
+.empty-cart {
+  background-color: white;
+  text-align: center;
+  padding: 50px 20px;
+  border-radius: 12px;
+  font-size: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.empty-cart p {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.cart-summary {
+  background-color: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cart-summary h3 {
+  color: #1f3a5f;
+  margin-bottom: 15px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;   /* name on the left, price on the right */
+  padding: 8px 0;
+  color: #6b7280;
+}
+
+.total-row {
+  border-top: 2px solid #fbf7f0;
+  margin-top: 8px;
+  padding-top: 14px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+.coupon-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.coupon-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #d6d3cc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.coupon-box button {
+  background-color: #e8a33d;
+  border: none;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #14243d;
+  transition: background-color 0.3s;
+}
+
+.coupon-box button:hover {
+  background-color: #c98a22;
+}
+
+.checkout-link {
+  display: block;
+  text-align: center;
+  background-color: #1f3a5f;
+  color: white;
+  padding: 13px;
+  border-radius: 8px;
+  margin-top: 18px;
+  transition: background-color 0.3s;
+}
+
+.checkout-link:hover {
+  background-color: #c98a22;
+}
+
+/* ==========================================
+   10. MESSAGES (success and error)
+   ========================================== */
+.message {
+  margin-top: 10px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.message.success {
+  color: #1b7f3b;     /* green */
+}
+
+.message.error {
+  color: #c0392b;     /* red */
+}
+
+/* ==========================================
+   11. CHECKOUT FORM
+   ========================================== */
+.form-card {
+  max-width: 750px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Two columns for the form fields */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* The address field uses the full width (from first to last column) */
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.form-card label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #1f3a5f;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d6d3cc;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+/* When the user clicks inside a field */
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  outline: none;
+  border-color: #e8a33d;
+}
+
+.checkout-total-text {
+  font-size: 20px;
+  margin: 22px 0 15px 0;
+  color: #1f3a5f;
+}
+
+.main-button {
+  width: 100%;
+  background-color: #e8a33d;
+  color: #14243d;
+  border: none;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.main-button:hover {
+  background-color: #c98a22;
+}
+
+/* ==========================================
+   12. REVIEWS
+   ========================================== */
+.reviews {
+  background-color: #f1e9dc;
+  padding: 60px 0;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.review-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+}
+
+.review-card p {
+  font-style: italic;
+  margin: 10px 0 15px 0;
+}
+
+.review-card h4 {
+  color: #1f3a5f;
+}
+
+.review-card span {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ==========================================
+   13. NEWSLETTER
+   ========================================== */
+.newsletter {
+  background-color: #e8a33d;
+  text-align: center;
+  padding: 60px 0;
+  color: #14243d;
+}
+
+.newsletter h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.newsletter-form {
+  display: flex;
+  max-width: 500px;
+  margin: 25px auto 0 auto;
+  gap: 10px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+}
+
+.newsletter-form button {
+  background-color: #1f3a5f;
+  color: white;
+  border: none;
+  padding: 0 28px;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.newsletter-form button:hover {
+  background-color: #14243d;
+}
+
+.newsletter .message.success {
+  color: #14243d;
+}
+
+/* ==========================================
+   14. FOOTER
+   ========================================== */
+.footer {
+  background-color: #14243d;
+  color: #c9d3e3;
+  padding-top: 55px;
+}
+
+/* Four columns: the first one is the widest */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 35px;
+}
+
+.footer h3,
+.footer h4 {
+  color: white;
+  margin-bottom: 14px;
+}
+
+.footer ul {
+  list-style: none;            /* remove the list dots */
+}
+
+.footer li {
+  margin-bottom: 8px;
+}
+
+.footer a {
+  color: #c9d3e3;
+  transition: color 0.3s;
+}
+
+.footer a:hover {
+  color: #e8a33d;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.social a:hover {
+  background-color: #e8a33d;
+  color: #14243d;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  padding: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+}
+
+/* ==========================================
+   15. TOAST (small message when adding a book)
+   ========================================== */
+.toast {
+  display: none;               /* hidden at first */
+  position: fixed;             /* stays in the same place on the screen */
+  bottom: 25px;
+  right: 25px;
+  background-color: #1f3a5f;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  z-index: 200;
+}
+
+/* JavaScript adds this class to show the message */
+.toast.show {
+  display: block;
+}
+
+/* ==========================================
+   16. RESPONSIVE DESIGN (Media Queries)
+   The rules inside work only when the screen is small
+   ========================================== */
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .book-grid {
+    grid-template-columns: 1fr 1fr 1fr;     /* 3 books per row */
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Large phone */
+@media (max-width: 800px) {
+  .book-grid {
+    grid-template-columns: 1fr 1fr;         /* 2 books per row */
+  }
+
+  .offer-grid,
+  .review-grid,
+  .cart-layout {
+    grid-template-columns: 1fr;             /* 1 column */
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  /* Show the menu button, hide the menu until it is clicked */
+  .menu-button {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    order: 5;                  /* menu goes under the other header items */
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 10px;
+  }
+
+  .nav.open {
+    display: flex;             /* JavaScript adds the "open" class */
+  }
+
+  .nav a {
+    padding: 11px 0;
+    border-top: 1px solid #eeeeee;
+  }
+}
+
+/* Small phone */
+@media (max-width: 480px) {
+  .book-grid,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;             /* 1 column */
+  }
+
+  .hero {
+    padding: 70px 0 60px 0;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero-stats {
+    gap: 25px;
+  }
+
+  .search-form button {
+    padding: 0 18px;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form button {
+    padding: 14px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Book Store</title>
+
+  <!-- Google Fonts (needs internet). If offline, the page uses Georgia and Arial instead. -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Connect the CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP OFFER BAR ===== -->
+  <div class="top-bar">
+    🚚 Free shipping on orders over $50 &nbsp;|&nbsp; Use code <strong>BOOKS10</strong> for 10% off
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">📚 My Book<span>Store</span></a>
+
+      <!-- Menu button (shown on phones only) -->
+      <button id="menu-button" class="menu-button">☰</button>
+
+      <nav id="nav-menu" class="nav">
+        <a href="#home">Home</a>
+        <a href="#books">Books</a>
+        <a href="#offers">Offers</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#checkout">Checkout</a>
+      </nav>
+
+      <!-- Cart link with counter -->
+      <a href="#cart" class="cart-link">🛒 Cart <span id="cart-count">0</span></a>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <p class="hero-small">Welcome to My Book Store</p>
+      <h1>Find Your Next <span>Favorite Book</span></h1>
+      <p class="hero-text">
+        Explore thousands of stories, ideas, and adventures. Great books at great prices, delivered to your door.
+      </p>
+
+      <!-- Search bar -->
+      <form id="search-form" class="search-form">
+        <input type="text" id="search-input" placeholder="Search by title or author...">
+        <button type="submit">🔍 Search</button>
+      </form>
+
+      <div class="hero-stats">
+        <div><strong>12+</strong><span>Books</span></div>
+        <div><strong>6</strong><span>Categories</span></div>
+        <div><strong>24/7</strong><span>Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section id="categories" class="section container">
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="section-subtitle">Click a category to see its books</p>
+
+    <div class="category-list">
+      <button class="category-btn active" data-category="All"><span>📖</span>All Books</button>
+      <button class="category-btn" data-category="Programming"><span>💻</span>Programming</button>
+      <button class="category-btn" data-category="Technology"><span>🚀</span>Technology</button>
+      <button class="category-btn" data-category="Science"><span>🔬</span>Science</button>
+      <button class="category-btn" data-category="Fiction"><span>🧙</span>Fiction</button>
+      <button class="category-btn" data-category="History"><span>🏛️</span>History</button>
+      <button class="category-btn" data-category="Self Development"><span>🌱</span>Self Development</button>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED BOOKS ===== -->
+  <section id="featured" class="section container">
+    <h2 class="section-title">⭐ Featured Books</h2>
+    <p class="section-subtitle">Hand-picked books we think you will love</p>
+    <div id="featured-list" class="book-grid"></div>
+  </section>
+
+  <!-- ===== SPECIAL OFFERS ===== -->
+  <section id="offers" class="offers">
+    <div class="container">
+      <h2 class="section-title light">🎁 Special Offers</h2>
+      <div class="offer-grid">
+        <div class="offer-card">
+          <div class="offer-icon">🔥</div>
+          <h3>Up to 30% Off</h3>
+          <p>Look for the red discount badge on selected books.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🎟️</div>
+          <h3>Extra 10% Off</h3>
+          <p>Use the code <strong>BOOKS10</strong> in your cart.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🚚</div>
+          <h3>Free Shipping</h3>
+          <p>On all orders over $50. Otherwise shipping is only $4.99.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ALL BOOKS (search and filter results appear here) ===== -->
+  <section id="books" class="section container">
+    <h2 class="section-title">📚 Our Books</h2>
+
+    <div class="books-top">
+      <p id="result-text" class="result-text"></p>
+      <button id="clear-button" class="clear-button">Clear filters</button>
+    </div>
+
+    <div id="book-list" class="book-grid"></div>
+    <p id="no-results" class="no-results">😕 No books found. Try another search or category.</p>
+  </section>
+
+  <!-- ===== BEST SELLERS ===== -->
+  <section id="bestsellers" class="section container">
+    <h2 class="section-title">🏆 Best Sellers</h2>
+    <p class="section-subtitle">The books everyone is reading right now</p>
+    <div id="best-list" class="book-grid"></div>
+  </section>
+
+  <!-- ===== NEW ARRIVALS ===== -->
+  <section id="new-arrivals" class="section container">
+    <h2 class="section-title">🆕 New Arrivals</h2>
+    <p class="section-subtitle">Fresh on our shelves this month</p>
+    <div id="new-list" class="book-grid"></div>
+  </section>
+
+  <!-- ===== SHOPPING CART ===== -->
+  <section id="cart" class="section container">
+    <h2 class="section-title">🛒 Your Shopping Cart</h2>
+
+    <div class="cart-layout">
+      <!-- Left side: the books in the cart -->
+      <div id="cart-items"></div>
+
+      <!-- Right side: summary -->
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+
+        <div class="summary-row"><span>Subtotal</span><span>$<span id="subtotal">0.00</span></span></div>
+        <div class="summary-row"><span>Discount</span><span>-$<span id="discount-amount">0.00</span></span></div>
+        <div class="summary-row"><span>Shipping</span><span>$<span id="shipping">0.00</span></span></div>
+        <div class="summary-row total-row"><span>Total</span><span>$<span id="cart-total">0.00</span></span></div>
+
+        <!-- Coupon code -->
+        <div class="coupon-box">
+          <input type="text" id="coupon-input" placeholder="Coupon code">
+          <button id="coupon-button">Apply</button>
+        </div>
+        <p id="coupon-message" class="message"></p>
+
+        <a href="#checkout" class="checkout-link">Proceed to Checkout →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHECKOUT ===== -->
+  <section id="checkout" class="section container">
+    <h2 class="section-title">💳 Checkout</h2>
+    <p class="section-subtitle">Fill in your details to place your order</p>
+
+    <form id="checkout-form" class="form-card">
+      <div class="form-grid">
+        <div>
+          <label for="checkout-name">Full Name</label>
+          <input type="text" id="checkout-name" required>
+        </div>
+        <div>
+          <label for="checkout-email">Email</label>
+          <input type="email" id="checkout-email" required>
+        </div>
+        <div>
+          <label for="checkout-phone">Phone</label>
+          <input type="text" id="checkout-phone" required>
+        </div>
+        <div>
+          <label for="checkout-payment">Payment Method</label>
+          <select id="checkout-payment">
+            <option>Cash on Delivery</option>
+            <option>Credit Card</option>
+            <option>PayPal</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="checkout-address">Delivery Address</label>
+          <textarea id="checkout-address" rows="3" required></textarea>
+        </div>
+      </div>
+
+      <p class="checkout-total-text">Order total: <strong>$<span id="checkout-total">0.00</span></strong></p>
+      <button type="submit" class="main-button">Place Order</button>
+      <p id="checkout-message" class="message"></p>
+    </form>
+  </section>
+
+  <!-- ===== CUSTOMER REVIEWS ===== -->
+  <section id="reviews" class="reviews">
+    <div class="container">
+      <h2 class="section-title">💬 What Our Customers Say</h2>
+      <div class="review-grid">
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Fast delivery and the books arrived in perfect condition. The prices are great too!"</p>
+          <h4>Sara Ahmed</h4>
+          <span>Verified Buyer</span>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"I found all the programming books I needed in one place. The website is so easy to use."</p>
+          <h4>Omar Hassan</h4>
+          <span>Student</span>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p>"Lovely selection and helpful support. I use the BOOKS10 code every time I shop here."</p>
+          <h4>Laila Mostafa</h4>
+          <span>Book Lover</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section id="newsletter" class="newsletter">
+    <div class="container">
+      <h2>📩 Join Our Newsletter</h2>
+      <p>Get news about new books and exclusive discounts straight to your inbox.</p>
+
+      <form id="newsletter-form" class="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p id="newsletter-message" class="message"></p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+
+      <div>
+        <h3>📚 My Book Store</h3>
+        <p>We are a small online bookstore for people who love reading. Great books, fair prices, and friendly service.</p>
+        <div class="social">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Twitter">t</a>
+          <a href="#" title="Instagram">in</a>
+          <a href="#" title="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#books">Books</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#cart">Cart</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#categories">Programming</a></li>
+          <li><a href="#categories">Technology</a></li>
+          <li><a href="#categories">Science</a></li>
+          <li><a href="#categories">Fiction</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 Cairo, Egypt</li>
+          <li>📞 +20 1069761472</li>
+          <li>✉️ hello@mybookstore.com</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      © 2026 My Book Store. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Small message that appears when a book is added to the cart -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Connect the JavaScript file (at the end of the page) -->
+  <script src="script.js"></script>
+</body>
+</html>
